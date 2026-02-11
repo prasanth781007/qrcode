@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Prasanth QR · creator edition</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <!-- html2canvas for frame capture -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* ---------- RESPONSIVE · PRASANTH SIGNATURE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 30% 40%, #fff9f5, #ffefe8);
+            font-family: 'Poppins', 'Inter', sans-serif;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1e2c3a;
+            transition: all 0.2s;
+        }
+
+        .prasanth-responsive {
+            max-width: 1440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* main card – glassmorphism */
+        .prasanth-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 30px 60px rgba(255, 121, 97, 0.1);
+            border: 1px solid rgba(255, 245, 240, 0.7);
+            transition: border-radius 0.2s;
+        }
+
+        /* responsive flex grid */
+        .grid-dashboard {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .control-panel {
+            flex: 1.2 1 450px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid rgba(255, 210, 190, 0.5);
+        }
+
+        .preview-panel {
+            flex: 0.9 1 380px;
+            background: rgba(255, 255, 250, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 1.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 200, 180, 0.5);
+        }
+
+        /* ----- BRAND HEADER with CREATED BY PRASANTH ----- */
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .prasanth-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo-badge {
+            background: linear-gradient(145deg, #ff7e5f, #fd5e5e);
+            color: white;
+            font-weight: 800;
+            font-size: 1.7rem;
+            padding: 8px 20px;
+            border-radius: 60px;
+            letter-spacing: -0.5px;
+            box-shadow: 0 10px 22px rgba(255, 94, 98, 0.3);
+            transform: rotate(-0.3deg);
+        }
+        .logo-badge span {
+            font-weight: 300;
+            color: #fffae6;
+        }
+
+        /* CREATED BY PRASANTH – prominent credit */
+        .credit-badge {
+            background: white;
+            border-radius: 60px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ff5e5e;
+            box-shadow: 0 6px 18px rgba(255,126,95,0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,210,190,0.8);
+        }
+        .credit-badge i {
+            font-style: normal;
+            background: #ff7e5f;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+        }
+
+        /* URL INPUT with portfolio default */
+        .url-zone {
+            background: white;
+            border-radius: 100px;
+            padding: 4px 4px 4px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 2px solid rgba(255, 190, 160, 0.6);
+            box-shadow: 0 8px 22px rgba(255, 140, 100, 0.12);
+            margin: 25px 0 20px;
+        }
+
+        .url-zone input {
+            flex: 1 1 200px;
+            border: none;
+            padding: 16px 8px 16px 0;
+            font-size: 1rem;
+            background: transparent;
+            outline: none;
+            font-weight: 500;
+            color: #1e2c3a;
+            min-width: 160px;
+        }
+
+        .gen-btn {
+            background: linear-gradient(145deg, #ff7e5f, #ff5e5e);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.2s;
+        }
+
+        /* dot grid, frames, colors – same powerful system */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #553b2e;
+            margin: 28px 0 16px;
+        }
+
+        .dot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(60px, 70px));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .dot-item {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.02);
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .dot-item.active-dot {
+            border: 3px solid #ff7e5f;
+            transform: scale(1.08);
+            background: #fff4ec;
+        }
+
+        .frame-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0 10px;
+        }
+
+        .frame-badge {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 60px;
+            border: 1.8px solid #eac0b0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #4f3f36;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .frame-badge.active-frame {
+            background: #ff7e5f;
+            color: white;
+            border-color: #ff7e5f;
+        }
+
+        .color-studio {
+            background: rgba(255,235,225,0.5);
+            border-radius: 38px;
+            padding: 1.4rem 1.2rem;
+            margin: 18px 0;
+        }
+
+        .preset-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin: 12px 0 8px;
+        }
+
+        .preset-swatch {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            transition: 0.1s;
+        }
+        .preset-swatch:hover {
+            transform: scale(1.18);
+        }
+
+        .custom-color-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            margin-top: 12px;
+        }
+
+        .custom-picker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 8px 18px;
+            border-radius: 60px;
+            border: 1px solid #ffccb3;
+        }
+
+        /* QR FRAME container */
+        .qr-frame-container {
+            background: white;
+            padding: 18px;
+            border-radius: 32px;
+            display: inline-block;
+            position: relative;
+            transition: 0.2s;
+            width: 100%;
+            max-width: 340px;
+            margin: 10px auto;
+            border: 4px solid transparent;
+        }
+
+        /* 6 frames */
+        .frame-neon { border: 4px solid #ff7e5f; box-shadow: 0 0 25px #ffa07a; }
+        .frame-double { border: 6px double #ff8a73; }
+        .frame-shadow { border: none; box-shadow: 0 30px 35px -8px #ffbc9a; }
+        .frame-ridge { border: 6px ridge #ffa07a; }
+        .frame-groove { border: 8px groove #ffb794; }
+        .frame-dotted { border: 6px dotted #ff7e5f; }
+
+        #qr-live-canvas {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        #qr-canvas {
+            border-radius: 18px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        #logo-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 8px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            pointer-events: none;
+        }
+
+        .download-btn {
+            background: #1e2c3a;
+            color: white;
+            border: none;
+            padding: 16px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            width: 100%;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .download-btn:hover {
+            background: #ff7e5f;
+            transform: translateY(-4px);
+        }
+
+        /* type chips */
+        .type-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .type-chip {
+            background: #fff1e8;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6f4e3c;
+            cursor: pointer;
+            border: 1px solid #ffd9c4;
+        }
+
+        /* ------- CREATED BY PRASANTH FOOTER ------- */
+        .creator-footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 24px;
+            border-top: 2px dashed rgba(255,126,95,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .creator-signature {
+            background: linear-gradient(145deg, #ff7e5f, #ff6a4b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .creator-credit {
+            background: rgba(255,255,255,0.8);
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: #3a2c28;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffc8b0;
+        }
+        .creator-credit a {
+            color: #ff5e5e;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 2px solid #ffad9a;
+        }
+        .creator-credit a:hover {
+            color: #ff2e2e;
+        }
+
+        @media (max-width: 650px) {
+            .prasanth-card { padding: 1.5rem 1rem; }
+            .credit-badge { font-size: 0.85rem; padding: 8px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="prasanth-responsive">
+    <div class="prasanth-card">
+        <!-- ========== BRAND HEADER with CREATED BY CREDIT ========== -->
+        <div class="brand-header">
+            <div class="prasanth-logo">
+                <div class="logo-badge">Prasanth<span>QR</span></div>
+                <span style="background: #ffe1d0; border-radius: 60px; padding: 6px 18px; font-weight: 600; color: #a44d36;">creator edition</span>
+            </div>
+            <!-- CREATED BY PRASANTH BADGE (visible in header) -->
+            <div class="credit-badge">
+                <span>👨‍💻 created by</span>
+                <i>Prasanth</i>
+            </div>
+        </div>
+
+        <!-- ========== RESPONSIVE 2-COLUMN LAYOUT ========== -->
+        <div class="grid-dashboard">
+            <!-- LEFT: CONTROLS -->
+            <div class="control-panel">
+                <div style="font-weight: 700; font-size: 1.5rem; background: linear-gradient(145deg, #ff7e5f, #ff9a6e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 5px;">
+                    ✦ portfolio QR · prasanth781007
+                </div>
+                
+                <!-- URL INPUT with YOUR PORTFOLIO as DEFAULT -->
+                <div class="url-zone">
+                    <input type="text" id="qrTextInput" value="https://prasanth781007.github.io/Newportfolio-/">
+                    <button class="gen-btn" id="generateQRBtn">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 14h3v3h-3zM14 17h3v3h-3zM17 17h3v3h-3z"/></svg>
+                        generate
+                    </button>
+                </div>
+                <sub style="color: #ff6b4a; margin-left: 8px; font-weight: 500;">✨ default: Prasanth's portfolio</sub>
+
+                <!-- DOT STYLES -->
+                <div class="section-title">
+                    <span style="font-size: 1.9rem;">⚫</span> DOT SHAPE
+                </div>
+                <div class="dot-grid" id="dotSelector">
+                    <div class="dot-item active-dot" data-dot="square" style="border-radius: 12px;">◼️</div>
+                    <div class="dot-item" data-dot="circle" style="border-radius: 50%;">⚪</div>
+                    <div class="dot-item" data-dot="rounded" style="border-radius: 30%;">⬤</div>
+                    <div class="dot-item" data-dot="diamond" style="border-radius: 4px; transform: rotate(45deg); background: #ffece5;">◆</div>
+                    <div class="dot-item" data-dot="heart">❤️</div>
+                    <div class="dot-item" data-dot="fluid" style="background: #ffe5d9;">💧</div>
+                </div>
+
+                <!-- 6 FRAMES -->
+                <div class="section-title">
+                    <span style="font-size: 1.7rem;">🖼️</span> FRAME COLLECTION
+                </div>
+                <div class="frame-gallery" id="frameSelector">
+                    <div class="frame-badge active-frame" data-frame="neon">🔥 neon</div>
+                    <div class="frame-badge" data-frame="double">🎀 double</div>
+                    <div class="frame-badge" data-frame="shadow">☁️ shadow</div>
+                    <div class="frame-badge" data-frame="ridge">⛰️ ridge</div>
+                    <div class="frame-badge" data-frame="groove">⚙️ groove</div>
+                    <div class="frame-badge" data-frame="dotted">🔘 dotted</div>
+                </div>
+
+                <!-- COLOR STUDIO -->
+                <div class="color-studio">
+                    <div style="display: flex; align-items: center; gap: 10px; font-weight: 700; color: #623d31;">
+                        <span style="font-size:1.8rem;">🎨</span> COLOR · preset + custom
+                    </div>
+                    <div class="preset-palette" id="presetColors">
+                        <div class="preset-swatch" style="background: #000000;" data-fore="#000000" data-back="#ffffff"></div>
+                        <div class="preset-swatch" style="background: #ff5e62;" data-fore="#ff5e62" data-back="#fff7ed"></div>
+                        <div class="preset-swatch" style="background: #6a1b9a;" data-fore="#6a1b9a" data-back="#f8f0fc"></div>
+                        <div class="preset-swatch" style="background: #00796b;" data-fore="#00796b" data-back="#e0f2f1"></div>
+                        <div class="preset-swatch" style="background: #ffb74d;" data-fore="#ffb74d" data-back="#fff3e0"></div>
+                        <div class="preset-swatch" style="background: #2c3e50;" data-fore="#2c3e50" data-back="#ecf0f1"></div>
+                        <div class="preset-swatch" style="background: #d81b60;" data-fore="#d81b60" data-back="#ffe0f0"></div>
+                        <div class="preset-swatch" style="background: #1565C0;" data-fore="#1565C0" data-back="#e3f2fd"></div>
+                    </div>
+                    <div class="custom-color-row">
+                        <div class="custom-picker">
+                            <label style="font-weight:600;">dot</label>
+                            <input type="color" id="customForeColor" value="#000000">
+                        </div>
+                        <div class="custom-picker">
+                            <label style="font-weight:600;">bg</label>
+                            <input type="color" id="customBackColor" value="#ffffff">
+                        </div>
+                        <button id="applyCustomColorBtn" style="background: #ff7e5f; border: none; color: white; padding: 10px 22px; border-radius: 60px; font-weight: 600;">apply</button>
+                    </div>
+                </div>
+
+                <!-- SIZE & LOGO -->
+                <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 16px 0 6px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-weight:600;">QR size</span>
+                        <input type="range" id="qrSizeSlider" min="200" max="600" value="280" step="5" style="width: 150px;">
+                        <input type="number" id="qrSizeNumber" value="280" min="200" max="600" style="width: 70px; padding: 8px; border-radius: 40px; border:1px solid #fbcfbc;">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 10px 0 6px;">
+                    <span style="font-weight:600;">🖼️ logo:</span>
+                    <input type="file" id="logoUpload" accept="image/*" style="background: #fff6f0; border-radius: 60px; padding: 10px 16px; border: none; font-size:0.85rem;">
+                </div>
+
+                <!-- quick type chips (with portfolio) -->
+                <div class="type-chips">
+                    <span class="type-chip" onclick="quickType('https://prasanth781007.github.io/Newportfolio-/')">🌟 portfolio</span>
+                    <span class="type-chip" onclick="quickType('https://github.com/prasanth781007')">🐙 github</span>
+                    <span class="type-chip" onclick="quickType('WIFI:S:prasanthNet;T:WPA;P:scanlove;;')">📶 wifi</span>
+                    <span class="type-chip" onclick="quickType('BEGIN:VCARD\nFN:Prasanth K\nTEL:+919876543210\nEND:VCARD')">📇 vcard</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: PREVIEW -->
+            <div class="preview-panel">
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px; width: 100%;">
+                    <span style="background: #ff7e5f; width: 14px; height: 14px; border-radius: 4px;"></span>
+                    <span style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px; background: linear-gradient(145deg, #ff7e5f, #ff8e6e); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PRASANTH.LIVE</span>
+                    <span style="background: #ffe3d6; border-radius: 60px; padding: 5px 16px; font-size:0.75rem; font-weight: 700; color:#974f3a;">scan to portfolio</span>
+                </div>
+                <!-- QR FRAME container -->
+                <div id="qrFrameWrap" class="qr-frame-container frame-neon">
+                    <div id="qr-live-canvas">
+                        <canvas id="qr-canvas"></canvas>
+                        <img id="logo-overlay" src="#" alt="logo">
+                    </div>
+                </div>
+                <!-- download button -->
+                <button id="downloadBtn" class="download-btn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    download frame + QR
+                </button>
+            </div>
+        </div> <!-- end grid -->
+
+        <!-- ========== CREATED BY PRASANTH FOOTER ========== -->
+        <div class="creator-footer">
+            <span class="creator-signature">✨ created by K. Prasanth ✨</span>
+            <div class="creator-credit">
+                <span>👨‍🎨 Web Developer & Designer · </span>
+                <a href="https://prasanth781007.github.io/Newportfolio-/" target="_blank">visit portfolio</a>
+                <span> · ❤️</span>
+            </div>
+            <div style="font-size: 0.8rem; color: #8f6e61; margin-top: 6px;">
+                ⚡ QR generator · custom dots · 6 frames · unlimited colors
+            </div>
+        </div>
+    </div> <!-- end prasanth-card -->
+</div> <!-- end responsive container -->
+
+<script>
+    // ---------- PRASANTH QR ENGINE · SCANNABLE · PORTFOLIO DEFAULT ----------
+    let currentDot = 'square';
+    let currentFrame = 'neon';
+    let foreColor = '#000000';
+    let backColor = '#ffffff';
+    let uploadedLogo = null;
+    let qrSize = 280;
+
+    const canvasEl = document.getElementById('qr-canvas');
+    const frameWrap = document.getElementById('qrFrameWrap');
+    const logoImg = document.getElementById('logo-overlay');
+    const textInput = document.getElementById('qrTextInput');
+    const sizeSlider = document.getElementById('qrSizeSlider');
+    const sizeNumber = document.getElementById('qrSizeNumber');
+
+    // set default to portfolio (already in input value)
+    function renderQR() {
+        const text = textInput.value.trim() || 'https://prasanth781007.github.io/Newportfolio-/';
+        let qr = qrcode(0, 'H');
+        qr.addData(text);
+        qr.make();
+
+        const modules = qr.getModuleCount();
+        const cellSize = qrSize / modules;
+
+        canvasEl.width = qrSize;
+        canvasEl.height = qrSize;
+        const ctx = canvasEl.getContext('2d');
+
+        ctx.fillStyle = backColor;
+        ctx.fillRect(0, 0, qrSize, qrSize);
+        ctx.fillStyle = foreColor;
+
+        for (let row = 0; row < modules; row++) {
+            for (let col = 0; col < modules; col++) {
+                if (qr.isDark(row, col)) {
+                    let x = col * cellSize;
+                    let y = row * cellSize;
+                    let cx = x + cellSize/2;
+                    let cy = y + cellSize/2;
+
+                    // preserve finder patterns as solid squares (scannability)
+                    const isFinder = (row < 7 && col < 7) || 
+                                     (row < 7 && col > modules-8) || 
+                                     (row > modules-8 && col < 7);
+                    
+                    if (isFinder) {
+                        ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+                    } else {
+                        switch (currentDot) {
+                            case 'square': ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2); break;
+                            case 'circle':
+                                ctx.beginPath();
+                                ctx.arc(cx, cy, cellSize * 0.42, 0, 2 * Math.PI);
+                                ctx.fill();
+                                break;
+                            case 'rounded':
+                                ctx.beginPath();
+                                ctx.roundRect(x + cellSize*0.1, y + cellSize*0.1, cellSize*0.8, cellSize*0.8, cellSize*0.18);
+                                ctx.fill();
+                                break;
+                            case 'diamond':
+                                ctx.save();
+                                ctx.translate(cx, cy);
+                                ctx.rotate(45 * Math.PI/180);
+                                ctx.fillRect(-cellSize*0.3, -cellSize*0.3, cellSize*0.6, cellSize*0.6);
+                                ctx.restore();
+                                break;
+                            case 'heart':
+                                ctx.font = `${cellSize*0.7}px Arial, sans-serif`;
+                                ctx.textAlign = 'center';
+                                ctx.textBaseline = 'middle';
+                                ctx.fillText('❤️', cx, cy);
+                                break;
+                            case 'fluid':
+                                ctx.beginPath();
+                                ctx.ellipse(cx, cy, cellSize*0.3, cellSize*0.2, 0, 0, 2*Math.PI);
+                                ctx.fill();
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+
+        // logo overlay
+        if (uploadedLogo) {
+            logoImg.src = uploadedLogo;
+            logoImg.style.display = 'block';
+            let logoDim = Math.floor(qrSize * 0.22);
+            if (logoDim > 95) logoDim = 95;
+            logoImg.style.width = logoDim + 'px';
+            logoImg.style.height = 'auto';
+        } else {
+            logoImg.style.display = 'none';
+        }
+    }
+
+    // frame setter
+    function setFrame(frameName) {
+        currentFrame = frameName;
+        const classes = ['frame-neon', 'frame-double', 'frame-shadow', 'frame-ridge', 'frame-groove', 'frame-dotted'];
+        frameWrap.classList.remove(...classes);
+        if (frameName === 'neon') frameWrap.classList.add('frame-neon');
+        else if (frameName === 'double') frameWrap.classList.add('frame-double');
+        else if (frameName === 'shadow') frameWrap.classList.add('frame-shadow');
+        else if (frameName === 'ridge') frameWrap.classList.add('frame-ridge');
+        else if (frameName === 'groove') frameWrap.classList.add('frame-groove');
+        else if (frameName === 'dotted') frameWrap.classList.add('frame-dotted');
+    }
+
+    // ----- EVENT LISTENERS -----
+    document.querySelectorAll('.dot-item').forEach(el => {
+        el.addEventListener('click', function() {
+            document.querySelectorAll('.dot-item').forEach(d => d.classList.remove('active-dot'));
+            this.classList.add('active-dot');
+            currentDot = this.dataset.dot;
+            renderQR();
+        });
+    });
+
+    document.querySelectorAll('.frame-badge').forEach(el => {
+        el.addEventListener('click', function() {
+            document.querySelectorAll('.frame-badge').forEach(f => f.classList.remove('active-frame'));
+            this.classList.add('active-frame');
+            setFrame(this.dataset.frame);
+        });
+    });
+
+    document.querySelectorAll('.preset-swatch').forEach(el => {
+        el.addEventListener('click', function() {
+            foreColor = this.dataset.fore;
+            backColor = this.dataset.back;
+            document.getElementById('customForeColor').value = foreColor;
+            document.getElementById('customBackColor').value = backColor;
+            renderQR();
+        });
+    });
+
+    document.getElementById('applyCustomColorBtn').addEventListener('click', function() {
+        foreColor = document.getElementById('customForeColor').value;
+        backColor = document.getElementById('customBackColor').value;
+        renderQR();
+    });
+
+    function syncSize() {
+        qrSize = parseInt(sizeSlider.value);
+        sizeNumber.value = qrSize;
+        renderQR();
+    }
+    sizeSlider.addEventListener('input', syncSize);
+    sizeNumber.addEventListener('input', function() {
+        qrSize = parseInt(this.value) || 280;
+        sizeSlider.value = qrSize;
+        renderQR();
+    });
+
+    document.getElementById('generateQRBtn').addEventListener('click', renderQR);
+    textInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') renderQR(); });
+
+    document.getElementById('logoUpload').addEventListener('change', function(e) {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                uploadedLogo = ev.target.result;
+                renderQR();
+            };
+            reader.readAsDataURL(this.files[0]);
+        } else {
+            uploadedLogo = null;
+            renderQR();
+        }
+    });
+
+    window.quickType = function(val) {
+        textInput.value = val;
+        renderQR();
+    };
+
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+        html2canvas(frameWrap, { scale: 1.8, backgroundColor: null, useCORS: true }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `prasanth-${currentFrame}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }).catch(() => {
+            const canvas = document.getElementById('qr-canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = 'prasanth-qr.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+        });
+    });
+
+    // initial render
+    window.onload = function() {
+        renderQR();
+        setFrame('neon');
+    };
+</script>
+</body>
+</html>
